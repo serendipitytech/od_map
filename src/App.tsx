@@ -22,11 +22,18 @@ function App() {
   const [showOverdose, setShowOverdose] = useState(true);
   const [centerMapTrigger, setCenterMapTrigger] = useState(0);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
   // Detect mobile on mount and set sidebar open by default
   useEffect(() => {
     const isMobile = window.matchMedia('(max-width: 900px)').matches;
     setIsSidebarOpen(isMobile);
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   const loadAndGeocode = async () => {
@@ -66,11 +73,12 @@ function App() {
         <header className="main-header">
           <div className="header-inner">
             <div className="header-left">
+              <span className="header-menu" onClick={() => setIsSidebarOpen(true)} style={{display: 'none'}} id="sidebar-hamburger">☰</span>
               <img src="/foundations_logo_white.png" alt="Foundations Logo" className="header-logo" />
-              <span className="header-title">Volusia County Narcan Vending Machines</span>
+              <span className="header-title">{windowWidth < 600 ? 'Narcan Locations' : 'Volusia County Narcan Vending Machines'}</span>
             </div>
             <div className="header-right">
-              <span className="header-menu" onClick={() => setIsSidebarOpen(true)} style={{display: 'none'}} id="sidebar-hamburger">☰</span>
+              {/* Hamburger removed from here */}
             </div>
           </div>
         </header>
