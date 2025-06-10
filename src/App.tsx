@@ -22,6 +22,12 @@ function App() {
   const [showNarcan, setShowNarcan] = useState(true);
   const [showOverdose, setShowOverdose] = useState(true);
   const [centerMapTrigger, setCenterMapTrigger] = useState(0);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    const isMobile = window.matchMedia('(max-width: 900px)').matches;
+    setIsSidebarOpen(isMobile);
+  }, []);
 
   const loadAndGeocode = async () => {
     setIsLoading(true);
@@ -33,6 +39,16 @@ function App() {
       setError('Failed to geocode addresses.');
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleClearCache = () => {
+    try {
+      localStorage.removeItem('geocoded_addresses_cache');
+      setError('Cache cleared. Reloading addresses...');
+      handleReload();
+    } catch (err) {
+      setError('Failed to clear cache.');
     }
   };
 
@@ -70,12 +86,15 @@ function App() {
               <span className="header-title">Volusia County Narcan Vending Machines</span>
             </div>
             <div className="header-right">
-              <span className="header-menu">Menu</span>
+              <span className="header-menu" onClick={() => setIsSidebarOpen(true)} style={{display: 'none'}} id="sidebar-hamburger">☰</span>
+              
             </div>
           </div>
         </header>
         <div className="main-content">
-          <aside className="sidebar">
+          <div className={`sidebar-overlay${isSidebarOpen ? ' open' : ''}`} onClick={() => setIsSidebarOpen(false)}></div>
+          <aside className={`sidebar${isSidebarOpen ? ' open' : ''}`}>
+            <button className="sidebar-close-btn" onClick={() => setIsSidebarOpen(false)}>&times;</button>
             <div className="toggle-group">
               <label>
                 <input type="checkbox" checked={showCounty} onChange={e => setShowCounty(e.target.checked)} />
@@ -99,6 +118,9 @@ function App() {
             </button>
             <button className="reload-btn" onClick={handleReload} disabled={isLoading}>
               {isLoading ? 'Reloading...' : 'Reload'}
+            </button>
+            <button className="clear-cache-btn" onClick={handleClearCache} disabled={isLoading}>
+              Clear Cache
             </button>
             <div className="address-list">
               {filteredLocations.map((loc, idx) => (

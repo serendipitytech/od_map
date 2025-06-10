@@ -50,7 +50,7 @@ body {
 
 .App {
   min-height: 100vh;
-  width: 100vw;
+  width: 50vw;
   margin: 0;
   padding: 0;
   position: relative;
@@ -258,7 +258,71 @@ body {
   margin-right: 6px;
 }
 
+/* Sidebar overlay for mobile */
+.sidebar-overlay {
+  display: none;
+}
 @media (max-width: 900px) {
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(30,40,60,0.32);
+    z-index: 1201;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .sidebar-overlay.open {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 85vw;
+    max-width: 340px;
+    min-width: 220px;
+    z-index: 1300;
+    background: #fff;
+    box-shadow: 2px 0 16px rgba(60,80,120,0.13);
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(.4,1.2,.4,1);
+    border-radius: 0 12px 12px 0;
+    padding-top: 54px;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-close-btn {
+    display: block;
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 2.1em;
+    color: #2a3958;
+    cursor: pointer;
+    z-index: 1400;
+    padding: 0 8px;
+    line-height: 1;
+  }
+  /* Hamburger menu visible on mobile */
+  #sidebar-hamburger {
+    display: inline !important;
+    font-size: 2em;
+    margin-left: 8px;
+    cursor: pointer;
+    color: #fff;
+    opacity: 0.92;
+  }
   .main-content {
     flex-direction: column;
     height: auto;
@@ -267,9 +331,9 @@ body {
     border-radius: 10px;
   }
   .sidebar {
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
+    width: 85vw;
+    max-width: 340px;
+    min-width: 220px;
     border-right: none;
     border-bottom: 1px solid #e0eaff;
     box-shadow: none;
@@ -284,6 +348,23 @@ body {
   .header-inner {
     max-width: 100%;
     padding: 0 8px;
+  }
+}
+/* Hide close button and overlay on desktop */
+@media (min-width: 901px) {
+  .sidebar-close-btn, .sidebar-overlay {
+    display: none !important;
+  }
+  #sidebar-hamburger {
+    display: none !important;
+  }
+  .sidebar {
+    position: static;
+    transform: none !important;
+    height: auto;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.06);
+    border-radius: 0;
+    padding-top: 24px;
   }
 }
 
@@ -319,4 +400,24 @@ body {
   .header-inner {
     padding: 0 2px;
   }
+}
+
+.clear-cache-btn {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 16px;
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: background 0.2s;
+}
+.clear-cache-btn:hover {
+  background: #c82333;
+}
+.clear-cache-btn:disabled {
+  background: #e9ecef;
+  cursor: not-allowed;
 }
