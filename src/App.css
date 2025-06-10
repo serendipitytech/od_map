@@ -50,7 +50,7 @@ body {
 
 .App {
   min-height: 100vh;
-  width: 50vw;
+  width: 75vw;
   margin: 0;
   padding: 0;
   position: relative;
@@ -402,11 +402,11 @@ body {
   }
 }
 
-.clear-cache-btn {
+.center-btn {
   width: 100%;
   padding: 10px 0;
   font-size: 16px;
-  background: #dc3545;
+  background: #2a3958;
   color: #fff;
   border: none;
   border-radius: 6px;
@@ -414,10 +414,6 @@ body {
   margin-bottom: 12px;
   transition: background 0.2s;
 }
-.clear-cache-btn:hover {
-  background: #c82333;
-}
-.clear-cache-btn:disabled {
-  background: #e9ecef;
-  cursor: not-allowed;
+.center-btn:hover {
+  background: #3b4a6b;
 }

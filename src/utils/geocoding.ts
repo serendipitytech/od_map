@@ -1,9 +1,3 @@
-interface GeocodingInput {
-  title: string;
-  address: string;
-  type: string;
-}
-
 export interface GeocodingResult {
   title: string;
   address: string;

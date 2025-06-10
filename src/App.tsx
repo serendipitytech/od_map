@@ -16,7 +16,6 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<GeocodingResult | null>(null);
-  const [reloadKey, setReloadKey] = useState(0);
   const [showCounty, setShowCounty] = useState(true);
   const [showCities, setShowCities] = useState(true);
   const [showNarcan, setShowNarcan] = useState(true);
@@ -24,6 +23,7 @@ function App() {
   const [centerMapTrigger, setCenterMapTrigger] = useState(0);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
+  // Detect mobile on mount and set sidebar open by default
   useEffect(() => {
     const isMobile = window.matchMedia('(max-width: 900px)').matches;
     setIsSidebarOpen(isMobile);
@@ -42,25 +42,9 @@ function App() {
     }
   };
 
-  const handleClearCache = () => {
-    try {
-      localStorage.removeItem('geocoded_addresses_cache');
-      setError('Cache cleared. Reloading addresses...');
-      handleReload();
-    } catch (err) {
-      setError('Failed to clear cache.');
-    }
-  };
-
   useEffect(() => {
     loadAndGeocode();
-    // eslint-disable-next-line
-  }, [reloadKey]);
-
-  const handleReload = () => {
-    setReloadKey((k) => k + 1);
-    setSelectedLocation(null);
-  };
+  }, []);
 
   const handleAddressClick = (loc: GeocodingResult) => {
     setSelectedLocation(loc);
@@ -87,7 +71,6 @@ function App() {
             </div>
             <div className="header-right">
               <span className="header-menu" onClick={() => setIsSidebarOpen(true)} style={{display: 'none'}} id="sidebar-hamburger">☰</span>
-              
             </div>
           </div>
         </header>
@@ -115,12 +98,6 @@ function App() {
             </div>
             <button className="center-btn" onClick={handleCenterMap}>
               Center Map
-            </button>
-            <button className="reload-btn" onClick={handleReload} disabled={isLoading}>
-              {isLoading ? 'Reloading...' : 'Reload'}
-            </button>
-            <button className="clear-cache-btn" onClick={handleClearCache} disabled={isLoading}>
-              Clear Cache
             </button>
             <div className="address-list">
               {filteredLocations.map((loc, idx) => (
