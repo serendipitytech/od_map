@@ -1,0 +1,9 @@
+[
+  { "title": "Grocery Box", "address": "448 S. Yonge St., Ormond Beach 32174", "type": "narcan" },
+  { "title": "Almous Club", "address": "569 Foote Ct., Daytona Beach 32114", "type": "narcan" },
+  { "title": "Family Health Source-DeLand", "address": "1205 S.Woodland Blvd., DeLand 32720", "type": "narcan" },
+  { "title": "Family Health Source-Daytona", "address": "801 Beville Rd., Daytona Beach 32119", "type": "narcan" },
+  { "title": "Family Health at Deltona Medical Center", "address": "1200 Deltona Blvd., Deltona 32725", "type": "narcan" },
+  { "title": "Foundations to Freedom", "address": "339 E. New York Ave.,Deland 32724", "type": "narcan" },
+  { "title": "OD Example", "address": "2345 Providence Blvd, Deltona FL 32725", "type": "overdose" }
+] 
