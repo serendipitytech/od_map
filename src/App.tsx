@@ -62,70 +62,72 @@ function App() {
 
   return (
     <div className="App">
-      <header className="main-header">
-        <div className="header-left">
-          {/* Placeholder for logo */}
-          <div className="logo-placeholder"></div>
-          <span className="header-title">Narcan Vending Machines</span>
-        </div>
-        <div className="header-right">
-          {/* Placeholder for menu/contact */}
-          <span className="header-menu">Menu</span>
-        </div>
-      </header>
-      <div className="main-content">
-        <aside className="sidebar">
-          <div className="toggle-group">
-            <label>
-              <input type="checkbox" checked={showCounty} onChange={e => setShowCounty(e.target.checked)} />
-              Show County Boundary
-            </label>
-            <label>
-              <input type="checkbox" checked={showCities} onChange={e => setShowCities(e.target.checked)} />
-              Show City Boundaries
-            </label>
-            <label>
-              <input type="checkbox" checked={showNarcan} onChange={e => setShowNarcan(e.target.checked)} />
-              Show Narcan Locations
-            </label>
-            <label>
-              <input type="checkbox" checked={showOverdose} onChange={e => setShowOverdose(e.target.checked)} />
-              Show Overdose Locations
-            </label>
+      <div className="app-container">
+        <header className="main-header">
+          <div className="header-inner">
+            <div className="header-left">
+              <img src="/foundations_logo_white.png" alt="Foundations Logo" className="header-logo" />
+              <span className="header-title">Volusia County Narcan Vending Machines</span>
+            </div>
+            <div className="header-right">
+              <span className="header-menu">Menu</span>
+            </div>
           </div>
-          <button className="center-btn" onClick={handleCenterMap}>
-            Center Map
-          </button>
-          <button className="reload-btn" onClick={handleReload} disabled={isLoading}>
-            {isLoading ? 'Reloading...' : 'Reload'}
-          </button>
-          <div className="address-list">
-            {filteredLocations.map((loc, idx) => (
-              <div
-                key={idx}
-                className={`address-item${selectedLocation === loc ? ' selected' : ''}`}
-                onClick={() => handleAddressClick(loc)}
-              >
-                <div className="address-title">{loc.title}</div>
-                <div className="address-desc">{loc.address}</div>
-                <div className="address-type" style={{ color: loc.type === 'overdose' ? '#c00' : '#007bff', fontWeight: 500, fontSize: '0.95em' }}>{loc.type === 'overdose' ? 'Overdose' : 'Narcan'}</div>
-              </div>
-            ))}
+        </header>
+        <div className="main-content">
+          <aside className="sidebar">
+            <div className="toggle-group">
+              <label>
+                <input type="checkbox" checked={showCounty} onChange={e => setShowCounty(e.target.checked)} />
+                Show County Boundary
+              </label>
+              <label>
+                <input type="checkbox" checked={showCities} onChange={e => setShowCities(e.target.checked)} />
+                Show City Boundaries
+              </label>
+              <label>
+                <input type="checkbox" checked={showNarcan} onChange={e => setShowNarcan(e.target.checked)} />
+                Show Narcan Locations
+              </label>
+              <label>
+                <input type="checkbox" checked={showOverdose} onChange={e => setShowOverdose(e.target.checked)} />
+                Show Overdose Locations
+              </label>
+            </div>
+            <button className="center-btn" onClick={handleCenterMap}>
+              Center Map
+            </button>
+            <button className="reload-btn" onClick={handleReload} disabled={isLoading}>
+              {isLoading ? 'Reloading...' : 'Reload'}
+            </button>
+            <div className="address-list">
+              {filteredLocations.map((loc, idx) => (
+                <div
+                  key={idx}
+                  className={`address-item${selectedLocation === loc ? ' selected' : ''}`}
+                  onClick={() => handleAddressClick(loc)}
+                >
+                  <div className="address-title">{loc.title}</div>
+                  <div className="address-desc">{loc.address}</div>
+                  <div className="address-type" style={{ color: loc.type === 'overdose' ? '#c00' : '#007bff', fontWeight: 500, fontSize: '0.95em' }}>{loc.type === 'overdose' ? 'Overdose' : 'Narcan'}</div>
+                </div>
+              ))}
+            </div>
+            {error && <div className="error">{error}</div>}
+          </aside>
+          <div className="map-area">
+            <MapView 
+              locations={filteredLocations} 
+              selectedLocation={selectedLocation} 
+              setSelectedLocation={setSelectedLocation}
+              showCounty={showCounty}
+              showCities={showCities}
+              centerMapTrigger={centerMapTrigger}
+            />
           </div>
-          {error && <div className="error">{error}</div>}
-        </aside>
-        <div className="map-area">
-          <MapView 
-            locations={filteredLocations} 
-            selectedLocation={selectedLocation} 
-            setSelectedLocation={setSelectedLocation}
-            showCounty={showCounty}
-            showCities={showCities}
-            centerMapTrigger={centerMapTrigger}
-          />
         </div>
+        {isLoading && <div className="address-input loading-overlay">Loading addresses and plotting on map...</div>}
       </div>
-      {isLoading && <div className="address-input loading-overlay">Loading addresses and plotting on map...</div>}
     </div>
   )
 }
