@@ -1,54 +1,40 @@
-# React + TypeScript + Vite
+# Narcan Mapping
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A public map of Narcan (naloxone) vending machine locations in Volusia County, Florida. It's built so someone on a phone can find the nearest machine fast.
 
-Currently, two official plugins are available:
+**Live:** [volusianarcan.vercel.app](https://volusianarcan.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What it does
 
-## Expanding the ESLint configuration
+- Plots every location on an OpenStreetMap base map, with popups showing the name and address
+- Has a sidebar list of locations: tap one and the map flies to it and opens its popup
+- Overlays the county boundary and city limits (GeoJSON), with toggles for each layer
+- Filters by marker type, so other location types can share the map
+- Puts mobile first: on small screens the sidebar opens by default and collapses behind a menu button
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## How it works
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+Locations live in a plain JSON file (`src/addresses.json`) as name, street address, and type, so the people who maintain the list don't touch any code. At load time the app geocodes each address with OpenStreetMap's Nominatim service and caches the coordinates in the browser for 30 days. That keeps repeat visits instant and respects Nominatim's rate limits.
+
+There's no backend and no API keys. It's a static site that deploys anywhere.
+
+## Stack
+
+React 19, TypeScript, Vite, Leaflet / react-leaflet, OpenStreetMap tiles + Nominatim geocoding. Deployed on Vercel.
+
+## Running it locally
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+To add or change a location, edit `src/addresses.json`:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```json
+{ "title": "Location name", "address": "123 Main St., DeLand 32720", "type": "narcan" }
 ```
+
+## Built by
+
+[Troy Shimkus](https://github.com/serendipitytech) / [Serendipity Technology](https://serendipitytechnology.com)
